@@ -22,6 +22,12 @@ namespace InboxHero.Sim
             var db = await ContentLoader.LoadAllFromStreamingAssetsAsync();
             var config = await ContentLoader.LoadRunConfigAsync();
 
+            Debug.Log($"[Sim] Loaded config: kpi_requirement={config.kpi_requirement}, max_turns={config.max_turns}");
+
+            // Sanity check: first run with this config
+            var firstResult = GameSimulation.RunOne(db, config, 10000);
+            Debug.Log($"[Sim] First run (seed=10000): finalKpi={firstResult.FinalKpi}, finalStress={firstResult.FinalStress}, win={firstResult.Win} (need KPI>={config.kpi_requirement})");
+
             int wins = 0;
             int softlocks = 0;
             var stressEnd = new List<int>();

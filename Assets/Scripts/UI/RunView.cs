@@ -1,3 +1,4 @@
+#nullable enable
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,21 +10,20 @@ namespace InboxHero.UI
     /// <summary>Playable run screen: top bar, inbox slots, hand (click to play), End Turn, Win/Lose panel.</summary>
     public class RunView : MonoBehaviour
     {
-        [SerializeField] private RunController controller;
+        [SerializeField] private RunController? controller;
 
-        private Canvas _canvas;
-        private GameObject _gameOverPanel;
-        private Text _gameOverText;
-        private Text _focusText;
-        private Text _stressText;
-        private Text _kpiText;
-        private Text _turnText;
-        private Text[] _inboxSlots;
-        private Button[] _handButtons;
-        private Text[] _handLabels;
-        private Button _endTurnButton;
-        private Button _restartButton;
-        private bool _flashInvalid;
+        private Canvas? _canvas;
+        private GameObject? _gameOverPanel;
+        private Text? _gameOverText;
+        private Text? _focusText;
+        private Text? _stressText;
+        private Text? _kpiText;
+        private Text? _turnText;
+        private Text[]? _inboxSlots;
+        private Button[]? _handButtons;
+        private Text[]? _handLabels;
+        private Button? _endTurnButton;
+        private Button? _restartButton;
 
         private void Awake()
         {
@@ -110,7 +110,7 @@ namespace InboxHero.UI
 
             // Buttons: separate panel at bottom of screen
             var buttonPanel = CreatePanel(root.transform, "Buttons", new Vector2(0.5f, 0.06f), new Vector2(0.5f, 0.06f), Vector2.zero, new Vector2(380, 48));
-            _endTurnButton = CreateButton(buttonPanel.transform, "EndTurn", font, "End Turn", new Vector2(0.3f, 0.5f), new Vector2(140, 40), () => controller.EndTurn());
+            _endTurnButton = CreateButton(buttonPanel.transform, "EndTurn", font, "End Turn", new Vector2(0.3f, 0.5f), new Vector2(140, 40), () => { if (controller != null) controller.EndTurn(); });
             _restartButton = CreateButton(buttonPanel.transform, "Restart", font, "Restart Run", new Vector2(0.7f, 0.5f), new Vector2(140, 40), () => { if (controller != null) controller.RestartRun(); });
 
             // Game over overlay
@@ -199,8 +199,7 @@ namespace InboxHero.UI
 
         private IEnumerator FlashInvalidCard(int handIndex)
         {
-            _flashInvalid = true;
-            if (handIndex >= 0 && handIndex < _handButtons.Length && _handButtons[handIndex] != null)
+            if (_handButtons != null && handIndex >= 0 && handIndex < _handButtons.Length && _handButtons[handIndex] != null)
             {
                 var img = _handButtons[handIndex].GetComponent<Image>();
                 if (img != null)
@@ -211,7 +210,6 @@ namespace InboxHero.UI
                     if (img != null) img.color = orig;
                 }
             }
-            _flashInvalid = false;
         }
 
         private bool IsGameOver()

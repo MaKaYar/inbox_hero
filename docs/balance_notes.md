@@ -25,10 +25,14 @@
 
 ## After (re-run 1000 sims)
 
-Run **Inbox Hero → Run 1000 Sims** in Unity Editor and paste the Console report here:
-
 ```
-[Sim] 1000 runs | Win rate: ___% | Avg stress: ___ | Avg KPI: ___ | Overflow ... | Softlocks: ___
+[Sim] 1000 runs | Win rate: 77.5% (775/1000) | Avg stress: 59.8 | Avg KPI: 163.3 | Overflow 0: 371, 1: 247, 2+: 382 | Softlocks: 0
 ```
 
-Target: win rate ~35–55%. If still too high, increase `kpi_requirement` or stress_on_miss further; if too low, ease stress_on_miss or kpi_reward.
+Win rate 77.5% is above target 35–55%. Follow-up: raise `kpi_requirement` to **300** to bring more runs below threshold.
+
+## Follow-up (kpi_requirement 260 → 300)
+
+- **run_config.json:** `kpi_requirement`: 260 → **300**.
+
+Re-run **Inbox Hero → Run 1000 Sims** to confirm win rate ~35–55%.
