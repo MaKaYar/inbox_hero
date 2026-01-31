@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S1 done → S2 next  
+**Current milestone:** S2 — UI playable run screen (subagent invoked)  
 **Last updated:** 2025-01-31
 
 ---
@@ -57,6 +57,17 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 - **Tests added:** KpiRequirement_SetsThreshold, StressTick_AddsStress, FocusMod_AddsFocus, SpawnWeightMultiplier_RespectsTags.
 
 **Next:** S2 — UI playable run screen.
+
+### S2 — UI playable run screen (in progress)
+
+**Goal:** A user can play the game using UI (no console-only gameplay).
+
+**Plan:**
+1. Orchestrator updated PROJECT_STATUS and created subagent brief.
+2. **Subagent: Unity UI Engineer** — see `docs/S2_UI_Engineer_BRIEF.md`. Run that brief in a **new Agent/Composer chat** (subagent). Do not commit or edit PROJECT_STATUS; the Orchestrator will integrate and commit.
+3. After subagent delivers: Orchestrator will review, integrate, validate (playable loop, Win/Lose shown), commit `ui: add playable run screen`, update PROJECT_STATUS.
+
+**Validation (S2):** Playable loop without console; Win/Lose state displayed (simple panel ok).
 
 ---
 ## Editor / troubleshooting
