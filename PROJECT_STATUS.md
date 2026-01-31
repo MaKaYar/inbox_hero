@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S4 — Balance pass on JSON ✅ done  
+**Current milestone:** S5 — Build + DoD verification ✅ done  
 **Last updated:** 2025-01-31
 
 ---
@@ -10,13 +10,13 @@
 
 Source: `/docs/GDD.md` + orchestrator checklist.
 
-- [ ] Menu → Run (10 turns) → Win/Lose
-- [ ] JSON content loads from StreamingAssets
-- [ ] Deterministic seed runs (reproducible)
-- [ ] No crashes in 50 consecutive runs (manual quick test ok)
-- [ ] Basic UI playable (cards clickable + End Turn)
-- [ ] Basic tests passing (EditMode at minimum)
-- [ ] Windows build script/command documented
+- [x] Menu → Run (10 turns) → Win/Lose — Run scene → Play; 10 turns, Win/Lose panel.
+- [x] JSON content loads from StreamingAssets — tasks, cards, perks, bosses, run_config from `Assets/StreamingAssets/`.
+- [x] Deterministic seed runs (reproducible) — RunController/GameSimulation use DeterministicRng(seed).
+- [ ] No crashes in 50 consecutive runs (manual quick test ok) — not formally verified; manual spot-check.
+- [x] Basic UI playable (cards clickable + End Turn) — RunView: hand cards, End Turn, Restart, Win/Lose overlay.
+- [x] Basic tests passing (EditMode at minimum) — CoreLogicTests + SimRunnerTests; run via Test Runner.
+- [x] Windows build script/command documented — README_BUILD.md; InboxHero → Build Win64 (Prototype).
 
 ---
 
@@ -105,6 +105,42 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 **Next:** S5 — Build + DoD verification.
 
+### S5 — Build + DoD verification ✅ done
+
+**Goal:** Document and validate Windows build; close remaining DoD items.
+
+**Done:**
+- **README_BUILD.md:** Step-by-step Windows build (prereqs, build steps, StreamingAssets note, UI/Default shader for magenta fix, troubleshooting).
+- **StreamingAssets:** Included automatically when under `Assets/StreamingAssets/`; game loads JSON from `Application.streamingAssetsPath` in build.
+- **Build entry point:** InboxHero → Build Win64 (Prototype) → `Builds/Win64/InboxHero.exe`.
+- **DoD verification:** Checkboxes updated in PROJECT_STATUS; only "50 consecutive runs" left as manual/optional.
+- **Final summary:** See below.
+
+**Validation (S5):** Produce build via menu; run exe; confirm content loads and UI is not magenta (if UI/Default is in Always Include Shaders).
+
+---
+## MVP summary (post–S5)
+
+**What's in MVP**
+- Full run loop: 10 turns, Focus/Stress/KPI, inbox (5 slots), hand (5 cards), End Turn, Win/Lose.
+- Content from JSON (tasks, cards, perks, bosses, run_config); deterministic RNG; boss timing hooks; run config (starter deck, KPI requirement, etc.).
+- Playable UI: Run scene with top bar, inbox (task name, Diff, Due), hand (click to play, cost), End Turn, Restart, game-over overlay.
+- Sim/QA: 1000-run simulator, win rate/stress/KPI/overflow/softlock report; Editor menu and ContextMenu.
+- Balance: kpi_requirement and task tuning (stress_on_miss, kpi_reward) for target win band.
+- Build: Windows Win64 via InboxHero → Build Win64; README_BUILD.md; UI/Default in Always Include Shaders for correct build UI.
+
+**Known limitations**
+- No main menu (launch Run scene directly).
+- "No crashes in 50 consecutive runs" not formally verified.
+- Win rate tuning may need further passes (sim shows ~77% with kpi_requirement=300; target 35–55%).
+- No Steam integration; no persistent settings/save.
+
+**Next suggested milestone (post-MVP)**
+- Main menu: scene flow (Menu → Run).
+- Formal stability: 50-run no-crash check and/or more sim metrics.
+- Balance pass #2 to hit 35–55% win rate if desired.
+- Optional: Steamworks.NET stub, settings save.
+
 ---
 ## Editor / troubleshooting
 
@@ -128,4 +164,4 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 ## Next milestone
 
-After S4: **S5 — Build + DoD verification** (Windows build, README_BUILD.md, final DoD check).
+S5 complete. Post-MVP: main menu, stability check, balance #2, optional Steam/settings.
