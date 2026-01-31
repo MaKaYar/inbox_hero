@@ -23,11 +23,12 @@ namespace InboxHero.UI
 
         public void Refresh()
         {
+            if (controller == null) return;
             // TODO: bind to TextMeshPro/UGUI elements.
             Debug.Log($"[UI] Focus={controller.State.focus} Stress={controller.State.stress} KPI={controller.State.kpi} Hand={controller.State.hand.Count} Inbox={controller.State.inbox.Count}");
         }
 
         // UI buttons can call these:
-        public void OnEndTurn() => controller.EndTurn();
+        public void OnEndTurn() { if (controller != null) controller.EndTurn(); }
     }
 }

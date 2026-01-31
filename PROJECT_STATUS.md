@@ -44,6 +44,18 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 **Next:** Run EditMode tests in Unity Editor; commit S0; proceed to S1.
 
 ---
+## Editor / troubleshooting
+
+- **Layout warning:**  
+  `The layout "...\default-6000.dwlt" could not be fully loaded` means the saved layout references windows not in this project (e.g. from another Unity version). **Fix:** In Unity go to **Window → Layouts → Default** (or **Tall**), then **Window → Layouts → Save Layout** to overwrite. You can ignore the message; it does not affect compilation or tests.
+
+- **"Fix compilation issues before running tests":**  
+  Unity blocks the Test Runner until the project compiles with zero **errors** (warnings are ok). If you still see this after the ContentLoader/nullable fix:
+  1. **Console:** Clear and check for any red **errors** (not warnings). Fix or remove the code that causes them.
+  2. **Recompile:** **Assets → Reimport All** or close and reopen the project.
+  3. **Restart Unity** once to clear cached compile state, then open **Window → General → Test Runner** and run EditMode tests.
+
+---
 ## Known issues / notes
 
 - **Fixed (S0 follow-up):** ContentLoader referenced `UnityWebRequest` which was not in context in some Unity setups; now uses `#if UNITY_ANDROID || UNITY_WEBGL` so Editor/Standalone use `File.ReadAllTextAsync` only. Nullable reference warnings fixed with `#nullable enable` in Defs, RunState, RunController.
