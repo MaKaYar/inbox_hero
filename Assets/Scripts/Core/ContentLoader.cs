@@ -3,7 +3,9 @@ using System.IO;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEngine;
+#if UNITY_ANDROID || UNITY_WEBGL
 using UnityEngine.Networking;
+#endif
 
 namespace InboxHero.Core
 {
@@ -42,20 +44,20 @@ namespace InboxHero.Core
 
         private static async Task<string> ReadTextAsync(string path)
         {
-            // Android/WebGL need UnityWebRequest; desktop can read directly.
-            if (path.Contains("://") || Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.WebGLPlayer)
-            {
-                using var req = UnityWebRequest.Get(path);
-                var op = req.SendWebRequest();
-                while (!op.isDone) await Task.Yield();
+#if UNITY_ANDROID || UNITY_WEBGL
+            // Android/WebGL: StreamingAssets path is a URL; use UnityWebRequest.
+            using var req = UnityWebRequest.Get(path);
+            var op = req.SendWebRequest();
+            while (!op.isDone) await Task.Yield();
 
-                if (req.result != UnityWebRequest.Result.Success)
-                    throw new Exception($"Failed to load file: {path} => {req.error}");
+            if (req.result != UnityWebRequest.Result.Success)
+                throw new Exception($"Failed to load file: {path} => {req.error}");
 
-                return req.downloadHandler.text;
-            }
-
+            return req.downloadHandler.text;
+#else
+            // Editor and Standalone: path is a file path; read directly.
             return await File.ReadAllTextAsync(path);
+#endif
         }
     }
 }

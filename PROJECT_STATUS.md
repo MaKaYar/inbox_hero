@@ -38,15 +38,15 @@ Source: `/docs/GDD.md` + orchestrator checklist.
   - `ResolveTask_CompletesAndGivesKpi`
   - `ForceSpawn_OverflowAddsStress`
 - **How to run tests:** Unity Editor → Window → General → Test Runner → EditMode → Run All.
-- **Test result:** Run in Unity Editor (Window → General → Test Runner → EditMode → Run All). Two tests: `ResolveTask_CompletesAndGivesKpi`, `ForceSpawn_OverflowAddsStress`. _Update this line after running._
+- **Test result:** Compilation fixed (ContentLoader: UnityWebRequest only for Android/WebGL; nullable enabled in Defs/RunState/RunController). Run in Unity Editor: Window → General → Test Runner → EditMode → Run All. Two tests: `ResolveTask_CompletesAndGivesKpi`, `ForceSpawn_OverflowAddsStress`.
 
 **Done:** PROJECT_STATUS.md created; scene and StreamingAssets verified; starter-deck card IDs confirmed in cards.json.  
 **Next:** Run EditMode tests in Unity Editor; commit S0; proceed to S1.
 
 ---
-
 ## Known issues / notes
 
+- **Fixed (S0 follow-up):** ContentLoader referenced `UnityWebRequest` which was not in context in some Unity setups; now uses `#if UNITY_ANDROID || UNITY_WEBGL` so Editor/Standalone use `File.ReadAllTextAsync` only. Nullable reference warnings fixed with `#nullable enable` in Defs, RunState, RunController.
 - Starter deck is hardcoded in `RunController.BuildStarterDeck()` (to be addressed in S1).
 - Boss `duration` and timing hooks (`when`) are only partially implemented; S1 will harden.
 
