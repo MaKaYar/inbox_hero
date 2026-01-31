@@ -14,7 +14,7 @@
         {
           "op": "spawn_modifier",
           "tag": "dev",
-          "value": 1.5
+          "value_f": 1.5
         }
       ]
     },
@@ -27,7 +27,7 @@
         {
           "op": "spawn_modifier",
           "tag": "legal",
-          "value": 2.0
+          "value_f": 2.0
         },
         {
           "op": "stress_tick",

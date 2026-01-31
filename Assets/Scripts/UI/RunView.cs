@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using InboxHero.Core;
 
@@ -45,6 +46,14 @@ namespace InboxHero.UI
 
         private void BuildUI()
         {
+            // UI clicks require an EventSystem; create one if missing (e.g. Run scene has no UI objects at edit time)
+            if (FindObjectOfType<EventSystem>() == null)
+            {
+                var eventSystemGo = new GameObject("EventSystem");
+                eventSystemGo.AddComponent<EventSystem>();
+                eventSystemGo.AddComponent<StandaloneInputModule>();
+            }
+
             var root = new GameObject("RunUI");
             _canvas = root.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -56,45 +65,51 @@ namespace InboxHero.UI
             Font? font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
 
-            // Top bar: Focus, Stress, KPI, Turn
-            var topBar = CreatePanel(root.transform, "TopBar", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(960, -40), new Vector2(800, 60));
-            _focusText = CreateText(topBar.transform, "Focus", font, "Focus: 0", 24, new Vector2(0.1f, 0.5f), new Vector2(150, 30));
-            _stressText = CreateText(topBar.transform, "Stress", font, "Stress: 0", 24, new Vector2(0.35f, 0.5f), new Vector2(150, 30));
-            _kpiText = CreateText(topBar.transform, "KPI", font, "KPI: 0/100", 24, new Vector2(0.6f, 0.5f), new Vector2(200, 30));
-            _turnText = CreateText(topBar.transform, "Turn", font, "Turn: 1/10", 24, new Vector2(0.9f, 0.5f), new Vector2(120, 30));
+            // Point anchors (anchorMin == anchorMax) so panels don't stretch or overlap
+            // Top bar: center at top
+            var topBar = CreatePanel(root.transform, "TopBar", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -35), new Vector2(800, 55));
+            _focusText = CreateText(topBar.transform, "Focus", font, "Focus: 0", 22, new Vector2(0.1f, 0.5f), new Vector2(140, 28));
+            _stressText = CreateText(topBar.transform, "Stress", font, "Stress: 0", 22, new Vector2(0.35f, 0.5f), new Vector2(140, 28));
+            _kpiText = CreateText(topBar.transform, "KPI", font, "KPI: 0/100", 22, new Vector2(0.6f, 0.5f), new Vector2(180, 28));
+            _turnText = CreateText(topBar.transform, "Turn", font, "Turn: 1/10", 22, new Vector2(0.9f, 0.5f), new Vector2(100, 28));
 
-            // Inbox panel (5 slots)
-            var inboxPanel = CreatePanel(root.transform, "Inbox", new Vector2(0.5f, 0.75f), new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(900, 140));
-            CreateText(inboxPanel.transform, "InboxTitle", font, "Inbox", 20, new Vector2(0.5f, 1f), new Vector2(100, 30));
+            // Inbox: separate panel centered below top bar
+            var inboxPanel = CreatePanel(root.transform, "Inbox", new Vector2(0.5f, 0.72f), new Vector2(0.5f, 0.72f), Vector2.zero, new Vector2(880, 120));
+            CreateText(inboxPanel.transform, "InboxTitle", font, "Inbox", 18, new Vector2(0.5f, 1f), new Vector2(80, 24));
             _inboxSlots = new Text[5];
             for (int i = 0; i < 5; i++)
             {
-                var slot = CreatePanel(inboxPanel.transform, $"Slot{i}", new Vector2(0.2f * (i + 0.5f), 0.4f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(160, 80));
-                _inboxSlots[i] = CreateText(slot.transform, "Label", font, "-", 16, new Vector2(0.5f, 0.5f), new Vector2(150, 70));
+                var slot = CreatePanel(inboxPanel.transform, $"Slot{i}", new Vector2(0.2f * (i + 0.5f), 0.5f), new Vector2(0.2f * (i + 0.5f), 0.5f), Vector2.zero, new Vector2(168, 68));
+                _inboxSlots[i] = CreateText(slot.transform, "Label", font, "-", 13, new Vector2(0.5f, 0.5f), new Vector2(162, 62));
             }
 
-            // Hand (5 card buttons)
-            var handPanel = CreatePanel(root.transform, "Hand", new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(1000, 180));
-            CreateText(handPanel.transform, "HandTitle", font, "Hand (click to play)", 20, new Vector2(0.5f, 1f), new Vector2(200, 28));
+            // Hand: card panel below inbox, above buttons
+            var handPanel = CreatePanel(root.transform, "Hand", new Vector2(0.5f, 0.38f), new Vector2(0.5f, 0.38f), Vector2.zero, new Vector2(960, 150));
+            CreateText(handPanel.transform, "HandTitle", font, "Hand (click to play)", 18, new Vector2(0.5f, 1f), new Vector2(200, 24));
             _handButtons = new Button[5];
             _handLabels = new Text[5];
+            var cardButtonColor = new Color(0.25f, 0.45f, 0.75f); // same blue as End Turn so cards look like buttons
             for (int i = 0; i < 5; i++)
             {
                 var idx = i;
-                var cardPanel = CreatePanel(handPanel.transform, $"Card{i}", new Vector2(0.2f * (i + 0.5f), 0.4f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(160, 100));
+                var cardPanel = CreatePanel(handPanel.transform, $"Card{i}", new Vector2(0.2f * (i + 0.5f), 0.5f), new Vector2(0.2f * (i + 0.5f), 0.5f), Vector2.zero, new Vector2(172, 100));
+                var cardImage = cardPanel.GetComponent<Image>();
+                if (cardImage != null) cardImage.color = cardButtonColor;
                 var btn = cardPanel.AddComponent<Button>();
+                btn.targetGraphic = cardImage;
                 var colors = btn.colors;
-                colors.normalColor = new Color(0.9f, 0.9f, 0.95f);
-                colors.highlightedColor = new Color(1f, 1f, 1f);
-                colors.pressedColor = new Color(0.8f, 0.8f, 0.9f);
+                colors.normalColor = Color.white;
+                colors.highlightedColor = new Color(0.95f, 0.95f, 1f);
+                colors.pressedColor = new Color(0.85f, 0.85f, 0.95f);
                 btn.colors = colors;
                 _handButtons[i] = btn;
                 _handLabels[i] = CreateText(cardPanel.transform, "Label", font, "-", 14, new Vector2(0.5f, 0.5f), new Vector2(150, 90));
+                _handLabels[i].raycastTarget = false;
                 btn.onClick.AddListener(() => OnPlayCard(idx));
             }
 
-            // Buttons: End Turn, Restart
-            var buttonPanel = CreatePanel(root.transform, "Buttons", new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 50));
+            // Buttons: separate panel at bottom of screen
+            var buttonPanel = CreatePanel(root.transform, "Buttons", new Vector2(0.5f, 0.06f), new Vector2(0.5f, 0.06f), Vector2.zero, new Vector2(380, 48));
             _endTurnButton = CreateButton(buttonPanel.transform, "EndTurn", font, "End Turn", new Vector2(0.3f, 0.5f), new Vector2(140, 40), () => controller.EndTurn());
             _restartButton = CreateButton(buttonPanel.transform, "Restart", font, "Restart Run", new Vector2(0.7f, 0.5f), new Vector2(140, 40), () => { if (controller != null) controller.RestartRun(); });
 
@@ -235,6 +250,7 @@ namespace InboxHero.UI
                     var t = s.inbox[i];
                     string name = t.defId;
                     if (db != null && db.Tasks.TryGetValue(t.defId, out var def)) name = def.name;
+                    if (name.Length > 16) name = name.Substring(0, 14) + "…";
                     label = $"{name}\nD:{t.remainingDifficulty} T:{t.remainingDeadline}";
                 }
                 _inboxSlots[i].text = label;

@@ -189,7 +189,7 @@ namespace InboxHero.Core
                     {
                         var tag = e.tag ?? "";
                         if (!string.IsNullOrEmpty(tag))
-                            State.spawnModifiers.Add(new SpawnModifierEntry(tag, e.value ?? 1, boss.duration));
+                            State.spawnModifiers.Add(new SpawnModifierEntry(tag, e.value_f ?? (e.value ?? 1), boss.duration));
                         continue;
                     }
                     EffectSystem.ApplyEffect(State, _db, _rng, e);

@@ -12,6 +12,7 @@ You are the **Orchestrator** agent in Cursor. Your job is to drive this repo to 
 - The subagent role descriptions and base prompts already exist in: `docs/agent_prompts_unity.md`.
 - You must **reuse those prompts** as the starting point for each subagent call.
 - You may add small, precise constraints to a subagent prompt (acceptance criteria, "don't touch UI", etc.), but do not rewrite the whole system from scratch.
+- You and all agents must use ONLY English in code and comments
 
 ## NON-NEGOTIABLE RULES
 

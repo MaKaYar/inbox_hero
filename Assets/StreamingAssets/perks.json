@@ -57,7 +57,7 @@
           "op": "add_status",
           "status": "automation",
           "duration": 999,
-          "value": 0.05
+          "value_f": 0.05
         }
       ]
     },
@@ -104,7 +104,7 @@
       "effects": [
         {
           "op": "automation_mod",
-          "value": 0.1,
+          "value_f": 0.1,
           "when": "apply"
         }
       ]

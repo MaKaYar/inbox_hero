@@ -169,7 +169,7 @@
           "op": "add_status",
           "status": "automation",
           "duration": 2,
-          "value": 0.1
+          "value_f": 0.1
         }
       ]
     },
@@ -184,7 +184,7 @@
           "op": "add_status",
           "status": "automation",
           "duration": 4,
-          "value": 0.25
+          "value_f": 0.25
         },
         {
           "op": "gain_kpi",
