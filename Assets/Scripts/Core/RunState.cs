@@ -34,6 +34,36 @@ namespace InboxHero.Core
         }
     }
 
+    /// <summary>Effect that fires at a timing hook for a number of turns (boss duration).</summary>
+    public class TimedEffectEntry
+    {
+        public EffectDef effect;
+        public int remainingTurns;
+        public string when;
+
+        public TimedEffectEntry(EffectDef effect, int remainingTurns, string when)
+        {
+            this.effect = effect;
+            this.remainingTurns = remainingTurns;
+            this.when = when ?? "apply";
+        }
+    }
+
+    /// <summary>Spawn weight multiplier for a tag (from boss/perk), lasts N turns.</summary>
+    public class SpawnModifierEntry
+    {
+        public string tag;
+        public float multiplier;
+        public int remainingTurns;
+
+        public SpawnModifierEntry(string tag, float multiplier, int remainingTurns)
+        {
+            this.tag = tag;
+            this.multiplier = multiplier;
+            this.remainingTurns = remainingTurns;
+        }
+    }
+
     public class RunState
     {
         public int turn;
@@ -53,7 +83,26 @@ namespace InboxHero.Core
         public readonly List<TaskInstance> inbox = new();
         public readonly List<StatusInstance> statuses = new();
 
+        /// <summary>Effects with when=start_turn/end_turn that fire each turn for boss duration.</summary>
+        public readonly List<TimedEffectEntry> timedEffects = new();
+
+        /// <summary>Tag-based spawn weight multipliers (from bosses), ticked down each turn.</summary>
+        public readonly List<SpawnModifierEntry> spawnModifiers = new();
+
         public int kpiRequirement = 100;
+
+        /// <summary>Get effective spawn weight multiplier for a task with the given tags.</summary>
+        public float GetSpawnWeightMultiplier(List<string> tags)
+        {
+            float product = 1f;
+            foreach (var mod in spawnModifiers)
+            {
+                if (mod.remainingTurns <= 0) continue;
+                if (tags != null && tags.Contains(mod.tag))
+                    product *= mod.multiplier;
+            }
+            return product;
+        }
 
         public event Action? Changed;
 

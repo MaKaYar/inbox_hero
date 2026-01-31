@@ -47,13 +47,13 @@ namespace InboxHero.Core
                         if (!string.IsNullOrEmpty(e.status)) state.RemoveStatus(e.status);
                         break;
                     case "spawn_modifier":
-                        // implemented in RunController spawn logic (keep as no-op here)
+                        // applied in RunController when registering boss duration (no-op when applied as single effect)
                         break;
                     case "stress_tick":
-                        // implemented via timing hooks; keep no-op here
+                        state.stress += e.value ?? 0;
                         break;
                     case "focus_mod":
-                        // implemented via timing hooks; keep no-op here
+                        state.focus += e.value ?? 0;
                         break;
                     case "automation_mod":
                         // implemented via timing hooks; keep no-op here

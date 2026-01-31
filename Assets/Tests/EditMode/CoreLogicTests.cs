@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using InboxHero.Core;
 
@@ -35,5 +36,47 @@ public class CoreLogicTests
 
         Assert.AreEqual(1, state.inbox.Count);
         Assert.AreEqual(5, state.stress);
+    }
+
+    [Test]
+    public void KpiRequirement_SetsThreshold()
+    {
+        var state = new RunState();
+        state.kpiRequirement = 50;
+        var db = new ContentDatabase();
+        var rng = new DeterministicRng(0);
+        EffectSystem.ApplyEffect(state, db, rng, new EffectDef { op = "kpi_requirement", value = 100 });
+        Assert.AreEqual(100, state.kpiRequirement);
+    }
+
+    [Test]
+    public void StressTick_AddsStress()
+    {
+        var state = new RunState();
+        state.stress = 10;
+        var db = new ContentDatabase();
+        var rng = new DeterministicRng(0);
+        EffectSystem.ApplyEffect(state, db, rng, new EffectDef { op = "stress_tick", value = 3 });
+        Assert.AreEqual(13, state.stress);
+    }
+
+    [Test]
+    public void FocusMod_AddsFocus()
+    {
+        var state = new RunState();
+        state.focus = 10;
+        var db = new ContentDatabase();
+        var rng = new DeterministicRng(0);
+        EffectSystem.ApplyEffect(state, db, rng, new EffectDef { op = "focus_mod", value = 2 });
+        Assert.AreEqual(12, state.focus);
+    }
+
+    [Test]
+    public void SpawnWeightMultiplier_RespectsTags()
+    {
+        var state = new RunState();
+        state.spawnModifiers.Add(new SpawnModifierEntry("dev", 2f, 2));
+        Assert.AreEqual(2f, state.GetSpawnWeightMultiplier(new List<string> { "dev" }));
+        Assert.AreEqual(1f, state.GetSpawnWeightMultiplier(new List<string> { "legal" }));
     }
 }

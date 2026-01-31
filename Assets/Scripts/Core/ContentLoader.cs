@@ -42,6 +42,32 @@ namespace InboxHero.Core
             return db;
         }
 
+        /// <summary>Load run_config.json from StreamingAssets. Returns default config if file is missing.</summary>
+        public static async Task<RunConfig> LoadRunConfigAsync()
+        {
+            var basePath = Application.streamingAssetsPath;
+            var path = Path.Combine(basePath, "run_config.json");
+            try
+            {
+                var text = await ReadTextAsync(path);
+                var config = JsonConvert.DeserializeObject<RunConfig>(text);
+                if (config != null && config.starter_deck.Count > 0)
+                    return config;
+            }
+            catch
+            {
+                // File missing or invalid: use default
+            }
+            var fallback = new RunConfig();
+            fallback.starter_deck.AddRange(new[] {
+                "card_template_reply", "card_template_reply",
+                "card_quick_fix", "card_quick_fix",
+                "card_breathing", "card_breathing",
+                "card_small_win", "card_coffee"
+            });
+            return fallback;
+        }
+
         private static async Task<string> ReadTextAsync(string path)
         {
 #if UNITY_ANDROID || UNITY_WEBGL

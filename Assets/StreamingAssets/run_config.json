@@ -1,0 +1,15 @@
+{
+  "starter_deck": [
+    "card_template_reply",
+    "card_template_reply",
+    "card_quick_fix",
+    "card_quick_fix",
+    "card_breathing",
+    "card_breathing",
+    "card_small_win",
+    "card_coffee"
+  ],
+  "max_turns": 10,
+  "hand_size": 5,
+  "inbox_slots": 5
+}

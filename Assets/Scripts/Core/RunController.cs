@@ -14,12 +14,14 @@ namespace InboxHero.Core
 
         private ContentDatabase? _db;
         private DeterministicRng? _rng;
+        private RunConfig? _runConfig;
 
         public RunState State { get; private set; } = new RunState();
 
         public async void Start()
         {
             _db = await ContentLoader.LoadAllFromStreamingAssetsAsync();
+            _runConfig = await ContentLoader.LoadRunConfigAsync();
             _rng = new DeterministicRng(seed);
 
             BuildStarterDeck();
@@ -28,14 +30,16 @@ namespace InboxHero.Core
 
         private void BuildStarterDeck()
         {
-            // Minimal starter deck; full version should be data-driven later.
             State.deck.Clear();
-            State.deck.AddRange(new[] {
-                "card_template_reply","card_template_reply",
-                "card_quick_fix","card_quick_fix",
-                "card_breathing","card_breathing",
-                "card_small_win","card_coffee"
-            });
+            if (_runConfig != null && _runConfig.starter_deck.Count > 0)
+                State.deck.AddRange(_runConfig.starter_deck);
+            else
+                State.deck.AddRange(new[] {
+                    "card_template_reply", "card_template_reply",
+                    "card_quick_fix", "card_quick_fix",
+                    "card_breathing", "card_breathing",
+                    "card_small_win", "card_coffee"
+                });
         }
 
         public void StartRun(int runSeed)
@@ -47,11 +51,16 @@ namespace InboxHero.Core
             State.stress = 0;
             State.kpi = 0;
             State.kpiRequirement = 100;
+            State.maxTurns = _runConfig?.max_turns ?? 10;
+            State.handSize = _runConfig?.hand_size ?? 5;
+            State.inboxSlots = _runConfig?.inbox_slots ?? 5;
 
             State.hand.Clear();
             State.discard.Clear();
             State.inbox.Clear();
             State.statuses.Clear();
+            State.timedEffects.Clear();
+            State.spawnModifiers.Clear();
 
             Shuffle(State.deck, _rng);
             DrawToHand();
@@ -65,15 +74,18 @@ namespace InboxHero.Core
 
             State.focus = 10;
 
-            // overtime: +2 focus start
-            if (State.GetStatus("overtime") != null) State.focus += 2;
+            // Timed effects with when=start_turn (e.g. focus_mod)
+            RunTimedEffects("start_turn");
 
-            // spawn 2–3 tasks by default
+            // Status-based: overtime +2 focus, burnout -1 focus
+            if (State.GetStatus("overtime") != null) State.focus += 2;
+            if (State.GetStatus("burnout") != null) State.focus -= 1;
+            if (State.focus < 0) State.focus = 0;
+
+            // Spawn 2–3 tasks (weights respect spawnModifiers)
             int spawnCount = _rng.Next(2, 4);
             for (int i = 0; i < spawnCount; i++)
                 SpawnRandomTask();
-
-            // automation: chance to auto-resolve spawned tasks is handled by SpawnRandomTask()
 
             State.NotifyChanged();
             Debug.Log($"Turn {State.turn} start | KPI={State.kpi} Stress={State.stress} Focus={State.focus} Inbox={State.inbox.Count}");
@@ -111,7 +123,11 @@ namespace InboxHero.Core
         {
             if (_db == null || _rng == null) return;
 
-            // deadlines tick and misses
+            // Timed effects with when=end_turn (e.g. stress_tick), then decrement duration
+            RunTimedEffects("end_turn");
+            TickTimedEffectsAndModifiers();
+
+            // Deadlines tick and misses
             for (int i = State.inbox.Count - 1; i >= 0; i--)
             {
                 var t = State.inbox[i];
@@ -124,11 +140,9 @@ namespace InboxHero.Core
                 }
             }
 
-            // overtime end: +3 stress
+            // Overtime end: +3 stress
             if (State.GetStatus("overtime") != null) State.stress += 3;
 
-            // burnout: makes next turn harder (simple: keep status, apply in StartTurn?)
-            // Here we just decrement durations; actual focus penalty could be implemented in StartTurn via a mod.
             TickStatuses();
 
             if (State.stress >= 100)
@@ -158,11 +172,52 @@ namespace InboxHero.Core
             if (_db == null || _rng == null) return;
             foreach (var boss in _db.Bosses.Values)
             {
-                if (boss.turn == State.turn)
+                if (boss.turn != State.turn) continue;
+                Debug.Log($"BOSS: {boss.name} (duration {boss.duration})");
+                foreach (var e in boss.effects)
                 {
-                    Debug.Log($"BOSS: {boss.name}");
-                    EffectSystem.ApplyEffects(State, _db, _rng, boss.effects);
+                    var when = e.when ?? "apply";
+                    if (when == "start_turn" || when == "end_turn")
+                    {
+                        State.timedEffects.Add(new TimedEffectEntry(e, boss.duration, when));
+                        continue;
+                    }
+                    if (e.op == "spawn_modifier")
+                    {
+                        var tag = e.tag ?? "";
+                        if (!string.IsNullOrEmpty(tag))
+                            State.spawnModifiers.Add(new SpawnModifierEntry(tag, e.value ?? 1, boss.duration));
+                        continue;
+                    }
+                    EffectSystem.ApplyEffect(State, _db, _rng, e);
                 }
+            }
+        }
+
+        private void RunTimedEffects(string when)
+        {
+            if (_db == null || _rng == null) return;
+            for (int i = State.timedEffects.Count - 1; i >= 0; i--)
+            {
+                var te = State.timedEffects[i];
+                if (te.when != when || te.remainingTurns <= 0) continue;
+                EffectSystem.ApplyEffect(State, _db, _rng, te.effect);
+            }
+        }
+
+        private void TickTimedEffectsAndModifiers()
+        {
+            for (int i = State.timedEffects.Count - 1; i >= 0; i--)
+            {
+                State.timedEffects[i].remainingTurns -= 1;
+                if (State.timedEffects[i].remainingTurns <= 0)
+                    State.timedEffects.RemoveAt(i);
+            }
+            for (int i = State.spawnModifiers.Count - 1; i >= 0; i--)
+            {
+                State.spawnModifiers[i].remainingTurns -= 1;
+                if (State.spawnModifiers[i].remainingTurns <= 0)
+                    State.spawnModifiers.RemoveAt(i);
             }
         }
 
@@ -201,9 +256,14 @@ namespace InboxHero.Core
         {
             if (_db == null || _rng == null) return;
 
-            // Build weighted list from all tasks (boss modifiers can be implemented later)
             var taskList = _db.Tasks.Values.ToList();
-            var weights = taskList.Select(t => Math.Max(0, t.spawn_weight)).ToList();
+            var weights = taskList.Select(t =>
+            {
+                int baseW = Math.Max(0, t.spawn_weight);
+                float mult = State.GetSpawnWeightMultiplier(t.tags);
+                return (int)Math.Max(0, Math.Round(baseW * mult));
+            }).ToList();
+            if (weights.All(w => w <= 0)) weights = taskList.Select(_ => 1).ToList();
 
             var chosen = _rng.PickWeighted(taskList, weights);
 
@@ -213,8 +273,10 @@ namespace InboxHero.Core
                 return;
             }
 
-            // Create instance
-            var inst = new TaskInstance(chosen.id, chosen.difficulty, chosen.deadline);
+            int deadline = chosen.deadline;
+            if (State.GetStatus("deadline_pressure") != null)
+                deadline = Math.Max(1, deadline - 1);
+            var inst = new TaskInstance(chosen.id, chosen.difficulty, deadline);
 
             // automation status: chance to auto-resolve immediately
             var auto = State.GetStatus("automation");

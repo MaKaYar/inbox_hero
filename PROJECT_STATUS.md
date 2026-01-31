@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S0 done → S1 next  
+**Current milestone:** S1 done → S2 next  
 **Last updated:** 2025-01-31
 
 ---
@@ -43,6 +43,21 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 **Done:** PROJECT_STATUS.md created; scene and StreamingAssets verified; starter-deck card IDs confirmed in cards.json.  
 **Next:** Run EditMode tests in Unity Editor; commit S0; proceed to S1.
 
+### S1 — Core loop hardening ✅ done
+
+**Goal:** Data-driven correctness, timing hooks, configurable starter deck, boss duration, tests.
+
+**Done:**
+- **run_config.json** in StreamingAssets: `starter_deck`, `max_turns`, `hand_size`, `inbox_slots`. ContentLoader.LoadRunConfigAsync() with fallback to default deck.
+- **Timing hooks (`when`):** Boss effects with `when: "start_turn"` or `when: "end_turn"` are stored in RunState.timedEffects and run each turn for boss.duration. stress_tick and focus_mod apply when invoked.
+- **Boss duration:** Timed effects and spawn_modifier entries tick down each end_turn; spawn_modifier applied in SpawnRandomTask via GetSpawnWeightMultiplier(tags).
+- **context_switch:** Already applied only to first card each turn (_firstCardThisTurn).
+- **burnout:** -1 Focus at start of turn when status present. deadline_pressure: spawned tasks get deadline = max(1, deadline - 1).
+- **spawn_forced / kpi_requirement:** Unchanged; behavior per DataSchema.
+- **Tests added:** KpiRequirement_SetsThreshold, StressTick_AddsStress, FocusMod_AddsFocus, SpawnWeightMultiplier_RespectsTags.
+
+**Next:** S2 — UI playable run screen.
+
 ---
 ## Editor / troubleshooting
 
@@ -59,11 +74,11 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 ## Known issues / notes
 
 - **Fixed (S0 follow-up):** ContentLoader referenced `UnityWebRequest` which was not in context in some Unity setups; now uses `#if UNITY_ANDROID || UNITY_WEBGL` so Editor/Standalone use `File.ReadAllTextAsync` only. Nullable reference warnings fixed with `#nullable enable` in Defs, RunState, RunController.
-- Starter deck is hardcoded in `RunController.BuildStarterDeck()` (to be addressed in S1).
-- Boss `duration` and timing hooks (`when`) are only partially implemented; S1 will harden.
+- Starter deck is now loaded from `run_config.json` (fallback to default if missing).
+- Boss duration and timing hooks (`when`) are implemented; spawn_modifier and stress_tick/focus_mod apply over duration.
 
 ---
 
 ## Next milestone
 
-After S0: **S1 — Core loop hardening** (data-driven correctness, timing hooks, configurable starter deck, tests).
+After S1: **S2 — UI playable run screen** (Unity UI Engineer: playable run screen, cards clickable, End Turn, Win/Lose panel).

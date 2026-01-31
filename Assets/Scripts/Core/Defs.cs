@@ -18,6 +18,15 @@ namespace InboxHero.Core
     public class BossesFile { public List<BossDef> bosses = new(); }
 
     [Serializable]
+    public class RunConfig
+    {
+        public List<string> starter_deck = new();
+        public int max_turns = 10;
+        public int hand_size = 5;
+        public int inbox_slots = 5;
+    }
+
+    [Serializable]
     public class TaskDef
     {
         public string id = "";
