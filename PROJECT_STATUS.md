@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S2 — UI playable run screen ✅ done  
+**Current milestone:** S3 — Simulation + QA guardrails ✅ done  
 **Last updated:** 2025-01-31
 
 ---
@@ -77,6 +77,20 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 **Next:** S3 — Simulation + QA guardrails.
 
+### S3 — Simulation + QA guardrails ✅ done
+
+**Goal:** Add fast simulation and metrics; catch softlocks.
+
+**Done:**
+- **GameSimulation** (`Assets/Scripts/Core/GameSimulation.cs`): Headless run loop mirroring RunController; bot plays cheapest cards first, prefers lowest_deadline; softlock = no playable card + inbox full; returns SimResult (Win, FinalStress, FinalKpi, OverflowCount, SoftlockDetected, TurnsPlayed).
+- **SimRunner** (`Assets/Scripts/Sim/SimRunner.cs`): Loads content once, runs GameSimulation.RunOne N times; reports win rate, avg stress, avg KPI, overflow distribution (0 / 1 / 2+), softlock count; ContextMenu "Run 1000 sims (console)".
+- **Editor menu:** Inbox Hero → Run 1000 Sims (writes report to Console and optional log under `Logs/`).
+- **Test:** `Assets/Tests/EditMode/SimRunnerTests.cs` — GameSimulation_RunOne_WithMinimalContent_CompletesWithValidResult.
+
+**Validation (S3):** In Unity Editor: menu **Inbox Hero → Run 1000 Sims**; 1000 runs complete without exception; report in Console (and in Logs/ if enabled).
+
+**Next:** S4 — Balance pass on JSON.
+
 ---
 ## Editor / troubleshooting
 
@@ -100,4 +114,4 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 ## Next milestone
 
-After S2: **S3 — Simulation + QA guardrails** (QA/Simulation Agent: 1000 sims, softlock detection, metrics).
+After S3: **S4 — Balance pass on JSON** (tune win rate ~35–55%, balance_notes.md).
