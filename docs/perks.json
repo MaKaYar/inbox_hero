@@ -1,0 +1,125 @@
+{
+  "perks": [
+    {
+      "id": "perk_quiet_keyboard",
+      "name": "Quiet Keyboard",
+      "rarity": "common",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 1,
+          "when": "end_turn"
+        }
+      ]
+    },
+    {
+      "id": "perk_good_templates",
+      "name": "Good Templates",
+      "rarity": "common",
+      "effects": [
+        {
+          "op": "gain_kpi",
+          "value": 2,
+          "when": "resolve_task"
+        }
+      ]
+    },
+    {
+      "id": "perk_snack_drawer",
+      "name": "Snack Drawer",
+      "rarity": "common",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 2,
+          "when": "start_turn"
+        }
+      ]
+    },
+    {
+      "id": "perk_short_meetings",
+      "name": "Short Meetings",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 3,
+          "when": "boss_turn"
+        }
+      ]
+    },
+    {
+      "id": "perk_auto_sort",
+      "name": "Auto Sort Inbox",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "op": "add_status",
+          "status": "automation",
+          "duration": 999,
+          "value": 0.05
+        }
+      ]
+    },
+    {
+      "id": "perk_zen_mousepad",
+      "name": "Zen Mousepad",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "op": "focus_mod",
+          "value": 1,
+          "when": "start_turn"
+        }
+      ]
+    },
+    {
+      "id": "perk_team_player",
+      "name": "Team Player",
+      "rarity": "uncommon",
+      "effects": [
+        {
+          "op": "gain_kpi",
+          "value": 5,
+          "when": "discard_task"
+        }
+      ]
+    },
+    {
+      "id": "perk_no_notifications",
+      "name": "No Notifications",
+      "rarity": "rare",
+      "effects": [
+        {
+          "op": "remove_status",
+          "status": "deadline_pressure",
+          "when": "apply"
+        }
+      ]
+    },
+    {
+      "id": "perk_automation_guru",
+      "name": "Automation Guru",
+      "rarity": "rare",
+      "effects": [
+        {
+          "op": "automation_mod",
+          "value": 0.1,
+          "when": "apply"
+        }
+      ]
+    },
+    {
+      "id": "perk_vacation_soon",
+      "name": "Vacation Soon",
+      "rarity": "rare",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 6,
+          "when": "boss_defeated"
+        }
+      ]
+    }
+  ]
+}

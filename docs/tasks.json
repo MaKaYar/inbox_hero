@@ -1,0 +1,370 @@
+{
+  "tasks": [
+    {
+      "id": "task_client_angry",
+      "name": "Angry client email",
+      "tags": [
+        "client",
+        "urgent"
+      ],
+      "difficulty": 3,
+      "deadline": 2,
+      "kpi_reward": 12,
+      "stress_on_miss": 8,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_bug_prod",
+      "name": "Bug in production",
+      "tags": [
+        "dev",
+        "urgent"
+      ],
+      "difficulty": 4,
+      "deadline": 1,
+      "kpi_reward": 16,
+      "stress_on_miss": 12,
+      "spawn_weight": 9
+    },
+    {
+      "id": "task_scope_creep",
+      "name": "One more tiny feature",
+      "tags": [
+        "pm"
+      ],
+      "difficulty": 2,
+      "deadline": 3,
+      "kpi_reward": 10,
+      "stress_on_miss": 6,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_invoice_fix",
+      "name": "Fix invoice details",
+      "tags": [
+        "ops"
+      ],
+      "difficulty": 2,
+      "deadline": 2,
+      "kpi_reward": 9,
+      "stress_on_miss": 6,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_design_review",
+      "name": "Design review request",
+      "tags": [
+        "design"
+      ],
+      "difficulty": 3,
+      "deadline": 3,
+      "kpi_reward": 12,
+      "stress_on_miss": 7,
+      "spawn_weight": 8
+    },
+    {
+      "id": "task_security_alert",
+      "name": "Security alert: suspicious login",
+      "tags": [
+        "security",
+        "urgent"
+      ],
+      "difficulty": 5,
+      "deadline": 1,
+      "kpi_reward": 20,
+      "stress_on_miss": 15,
+      "spawn_weight": 5
+    },
+    {
+      "id": "task_data_export",
+      "name": "Customer asks data export",
+      "tags": [
+        "client"
+      ],
+      "difficulty": 3,
+      "deadline": 3,
+      "kpi_reward": 13,
+      "stress_on_miss": 8,
+      "spawn_weight": 8
+    },
+    {
+      "id": "task_meeting_notes",
+      "name": "Write meeting notes",
+      "tags": [
+        "pm"
+      ],
+      "difficulty": 1,
+      "deadline": 3,
+      "kpi_reward": 6,
+      "stress_on_miss": 4,
+      "spawn_weight": 11
+    },
+    {
+      "id": "task_refactor_request",
+      "name": "Refactor 'later' (now)",
+      "tags": [
+        "dev"
+      ],
+      "difficulty": 4,
+      "deadline": 4,
+      "kpi_reward": 18,
+      "stress_on_miss": 9,
+      "spawn_weight": 6
+    },
+    {
+      "id": "task_translation",
+      "name": "Translate landing page",
+      "tags": [
+        "marketing"
+      ],
+      "difficulty": 2,
+      "deadline": 4,
+      "kpi_reward": 10,
+      "stress_on_miss": 5,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_partner_call",
+      "name": "Partner wants a call",
+      "tags": [
+        "bizdev"
+      ],
+      "difficulty": 2,
+      "deadline": 2,
+      "kpi_reward": 11,
+      "stress_on_miss": 7,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_support_ticket_1",
+      "name": "Support ticket: can't login",
+      "tags": [
+        "support"
+      ],
+      "difficulty": 2,
+      "deadline": 1,
+      "kpi_reward": 9,
+      "stress_on_miss": 7,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_support_ticket_2",
+      "name": "Support ticket: billing confusion",
+      "tags": [
+        "support"
+      ],
+      "difficulty": 1,
+      "deadline": 2,
+      "kpi_reward": 7,
+      "stress_on_miss": 5,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_analytics_report",
+      "name": "Weekly analytics report",
+      "tags": [
+        "ops"
+      ],
+      "difficulty": 3,
+      "deadline": 4,
+      "kpi_reward": 14,
+      "stress_on_miss": 6,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_legal_nitpick",
+      "name": "Legal: tiny wording change",
+      "tags": [
+        "legal"
+      ],
+      "difficulty": 2,
+      "deadline": 3,
+      "kpi_reward": 10,
+      "stress_on_miss": 6,
+      "spawn_weight": 6
+    },
+    {
+      "id": "task_build_broken",
+      "name": "Build is broken again",
+      "tags": [
+        "dev",
+        "urgent"
+      ],
+      "difficulty": 4,
+      "deadline": 1,
+      "kpi_reward": 17,
+      "stress_on_miss": 12,
+      "spawn_weight": 8
+    },
+    {
+      "id": "task_ui_polish",
+      "name": "UI polish pass",
+      "tags": [
+        "design"
+      ],
+      "difficulty": 2,
+      "deadline": 4,
+      "kpi_reward": 12,
+      "stress_on_miss": 5,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_onboarding_copy",
+      "name": "Fix onboarding copy",
+      "tags": [
+        "product"
+      ],
+      "difficulty": 2,
+      "deadline": 3,
+      "kpi_reward": 11,
+      "stress_on_miss": 6,
+      "spawn_weight": 8
+    },
+    {
+      "id": "task_crm_cleanup",
+      "name": "CRM cleanup",
+      "tags": [
+        "ops"
+      ],
+      "difficulty": 3,
+      "deadline": 5,
+      "kpi_reward": 15,
+      "stress_on_miss": 6,
+      "spawn_weight": 5
+    },
+    {
+      "id": "task_hire_screening",
+      "name": "Screen candidate CVs",
+      "tags": [
+        "hr"
+      ],
+      "difficulty": 2,
+      "deadline": 4,
+      "kpi_reward": 12,
+      "stress_on_miss": 5,
+      "spawn_weight": 5
+    },
+    {
+      "id": "task_hotfix_notes",
+      "name": "Write hotfix notes",
+      "tags": [
+        "dev"
+      ],
+      "difficulty": 1,
+      "deadline": 2,
+      "kpi_reward": 8,
+      "stress_on_miss": 5,
+      "spawn_weight": 9
+    },
+    {
+      "id": "task_server_costs",
+      "name": "Cloud costs spike",
+      "tags": [
+        "ops",
+        "urgent"
+      ],
+      "difficulty": 4,
+      "deadline": 2,
+      "kpi_reward": 16,
+      "stress_on_miss": 10,
+      "spawn_weight": 6
+    },
+    {
+      "id": "task_social_post",
+      "name": "Marketing: social post now",
+      "tags": [
+        "marketing"
+      ],
+      "difficulty": 1,
+      "deadline": 1,
+      "kpi_reward": 7,
+      "stress_on_miss": 6,
+      "spawn_weight": 8
+    },
+    {
+      "id": "task_bug_minor",
+      "name": "Minor bug: but visible",
+      "tags": [
+        "dev"
+      ],
+      "difficulty": 2,
+      "deadline": 3,
+      "kpi_reward": 11,
+      "stress_on_miss": 6,
+      "spawn_weight": 10
+    },
+    {
+      "id": "task_doc_update",
+      "name": "Update documentation",
+      "tags": [
+        "product"
+      ],
+      "difficulty": 2,
+      "deadline": 5,
+      "kpi_reward": 12,
+      "stress_on_miss": 4,
+      "spawn_weight": 6
+    },
+    {
+      "id": "task_investor_ping",
+      "name": "Investor: 'quick update?'",
+      "tags": [
+        "bizdev",
+        "urgent"
+      ],
+      "difficulty": 3,
+      "deadline": 1,
+      "kpi_reward": 15,
+      "stress_on_miss": 12,
+      "spawn_weight": 4
+    },
+    {
+      "id": "task_random_fire",
+      "name": "Random fire drill",
+      "tags": [
+        "urgent"
+      ],
+      "difficulty": 3,
+      "deadline": 1,
+      "kpi_reward": 13,
+      "stress_on_miss": 11,
+      "spawn_weight": 6
+    },
+    {
+      "id": "task_calendar_chaos",
+      "name": "Calendar conflict chaos",
+      "tags": [
+        "pm"
+      ],
+      "difficulty": 2,
+      "deadline": 1,
+      "kpi_reward": 9,
+      "stress_on_miss": 8,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_dependency_blocked",
+      "name": "Blocked by dependency",
+      "tags": [
+        "dev"
+      ],
+      "difficulty": 3,
+      "deadline": 2,
+      "kpi_reward": 12,
+      "stress_on_miss": 9,
+      "spawn_weight": 7
+    },
+    {
+      "id": "task_client_praise",
+      "name": "Client praise (rare!)",
+      "tags": [
+        "client"
+      ],
+      "difficulty": 1,
+      "deadline": 3,
+      "kpi_reward": 14,
+      "stress_on_miss": 2,
+      "spawn_weight": 2
+    }
+  ]
+}

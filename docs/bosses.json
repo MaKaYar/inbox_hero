@@ -1,0 +1,57 @@
+{
+  "bosses": [
+    {
+      "id": "boss_friday_release",
+      "name": "Friday Release",
+      "turn": 4,
+      "duration": 2,
+      "effects": [
+        {
+          "op": "add_status",
+          "status": "deadline_pressure",
+          "duration": 2
+        },
+        {
+          "op": "spawn_modifier",
+          "tag": "dev",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "boss_audit",
+      "name": "Surprise Audit",
+      "turn": 7,
+      "duration": 2,
+      "effects": [
+        {
+          "op": "spawn_modifier",
+          "tag": "legal",
+          "value": 2.0
+        },
+        {
+          "op": "stress_tick",
+          "value": 3,
+          "when": "end_turn"
+        }
+      ]
+    },
+    {
+      "id": "boss_investor_demo",
+      "name": "Investor Demo in 1 Hour",
+      "turn": 10,
+      "duration": 1,
+      "effects": [
+        {
+          "op": "spawn_forced",
+          "task_id": "task_investor_ping",
+          "count": 1
+        },
+        {
+          "op": "kpi_requirement",
+          "value": 100
+        }
+      ]
+    }
+  ]
+}
