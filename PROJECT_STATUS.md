@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S0 — Project tracker + sanity  
+**Current milestone:** S0 done → S1 next  
 **Last updated:** 2025-01-31
 
 ---
@@ -22,7 +22,7 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 ## Progress log
 
-### S0 — Project tracker + sanity (in progress)
+### S0 — Project tracker + sanity ✅ done
 
 **Goal:** Ensure a clear status tracker exists and the project opens and runs.
 
