@@ -80,7 +80,9 @@ namespace InboxHero.UI
             for (int i = 0; i < 5; i++)
             {
                 var slot = CreatePanel(inboxPanel.transform, $"Slot{i}", new Vector2(0.2f * (i + 0.5f), 0.5f), new Vector2(0.2f * (i + 0.5f), 0.5f), Vector2.zero, new Vector2(168, 68));
-                _inboxSlots[i] = CreateText(slot.transform, "Label", font, "-", 13, new Vector2(0.5f, 0.5f), new Vector2(162, 62));
+                _inboxSlots[i] = CreateText(slot.transform, "Label", font, "-", 12, new Vector2(0.5f, 0.5f), new Vector2(162, 62));
+                _inboxSlots[i].horizontalOverflow = HorizontalWrapMode.Wrap;
+                _inboxSlots[i].verticalOverflow = VerticalWrapMode.Overflow;
             }
 
             // Hand: card panel below inbox, above buttons
@@ -248,8 +250,7 @@ namespace InboxHero.UI
                     var t = s.inbox[i];
                     string name = t.defId;
                     if (db != null && db.Tasks.TryGetValue(t.defId, out var def)) name = def.name;
-                    if (name.Length > 16) name = name.Substring(0, 14) + "…";
-                    label = $"{name}\nD:{t.remainingDifficulty} T:{t.remainingDeadline}";
+                    label = $"{name}\nDiff: {t.remainingDifficulty}  Due: {t.remainingDeadline}";
                 }
                 _inboxSlots[i].text = label;
             }
