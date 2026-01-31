@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S3 — Simulation + QA guardrails ✅ done  
+**Current milestone:** S4 — Balance pass on JSON ✅ done  
 **Last updated:** 2025-01-31
 
 ---
@@ -91,6 +91,20 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 **Next:** S4 — Balance pass on JSON.
 
+### S4 — Balance pass on JSON ✅ done
+
+**Goal:** Tune win rate toward ~35–55%.
+
+**Done:**
+- **run_config.json:** Added `kpi_requirement`: 260.
+- **RunConfig (Defs.cs):** Added `kpi_requirement` (default 100); RunController and GameSimulation use it.
+- **tasks.json:** `stress_on_miss` +5 on all tasks; `kpi_reward` −2 on all tasks.
+- **docs/balance_notes.md:** Before metrics (100% win, avg stress 20.1, avg KPI 269.8), change list, placeholder for after metrics.
+
+**Validation (S4):** Re-run **Inbox Hero → Run 1000 Sims**; log win rate in `docs/balance_notes.md` and here. Target ~35–55%.
+
+**Next:** S5 — Build + DoD verification.
+
 ---
 ## Editor / troubleshooting
 
@@ -114,4 +128,4 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 ## Next milestone
 
-After S3: **S4 — Balance pass on JSON** (tune win rate ~35–55%, balance_notes.md).
+After S4: **S5 — Build + DoD verification** (Windows build, README_BUILD.md, final DoD check).

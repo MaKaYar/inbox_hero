@@ -9,8 +9,8 @@
       ],
       "difficulty": 3,
       "deadline": 2,
-      "kpi_reward": 12,
-      "stress_on_miss": 8,
+      "kpi_reward": 4,
+      "stress_on_miss": 13,
       "spawn_weight": 10
     },
     {
@@ -22,8 +22,8 @@
       ],
       "difficulty": 4,
       "deadline": 1,
-      "kpi_reward": 16,
-      "stress_on_miss": 12,
+      "kpi_reward": 4,
+      "stress_on_miss": 17,
       "spawn_weight": 9
     },
     {
@@ -34,8 +34,8 @@
       ],
       "difficulty": 2,
       "deadline": 3,
-      "kpi_reward": 10,
-      "stress_on_miss": 6,
+      "kpi_reward": 4,
+      "stress_on_miss": 16,
       "spawn_weight": 10
     },
     {
@@ -46,8 +46,8 @@
       ],
       "difficulty": 2,
       "deadline": 2,
-      "kpi_reward": 9,
-      "stress_on_miss": 6,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 10
     },
     {
@@ -58,8 +58,8 @@
       ],
       "difficulty": 3,
       "deadline": 3,
-      "kpi_reward": 12,
-      "stress_on_miss": 7,
+      "kpi_reward": 4,
+      "stress_on_miss": 12,
       "spawn_weight": 8
     },
     {
@@ -71,8 +71,8 @@
       ],
       "difficulty": 5,
       "deadline": 1,
-      "kpi_reward": 20,
-      "stress_on_miss": 15,
+      "kpi_reward": 4,
+      "stress_on_miss": 70,
       "spawn_weight": 5
     },
     {
@@ -83,8 +83,8 @@
       ],
       "difficulty": 3,
       "deadline": 3,
-      "kpi_reward": 13,
-      "stress_on_miss": 8,
+      "kpi_reward": 5,
+      "stress_on_miss": 13,
       "spawn_weight": 8
     },
     {
@@ -95,8 +95,8 @@
       ],
       "difficulty": 1,
       "deadline": 3,
-      "kpi_reward": 6,
-      "stress_on_miss": 4,
+      "kpi_reward": 4,
+      "stress_on_miss": 14,
       "spawn_weight": 11
     },
     {
@@ -107,8 +107,8 @@
       ],
       "difficulty": 4,
       "deadline": 4,
-      "kpi_reward": 18,
-      "stress_on_miss": 9,
+      "kpi_reward": 4,
+      "stress_on_miss": 14,
       "spawn_weight": 6
     },
     {
@@ -119,8 +119,8 @@
       ],
       "difficulty": 2,
       "deadline": 4,
-      "kpi_reward": 10,
-      "stress_on_miss": 5,
+      "kpi_reward": 4,
+      "stress_on_miss": 15,
       "spawn_weight": 7
     },
     {
@@ -131,8 +131,8 @@
       ],
       "difficulty": 2,
       "deadline": 2,
-      "kpi_reward": 11,
-      "stress_on_miss": 7,
+      "kpi_reward": 5,
+      "stress_on_miss": 12,
       "spawn_weight": 7
     },
     {
@@ -143,8 +143,8 @@
       ],
       "difficulty": 2,
       "deadline": 1,
-      "kpi_reward": 9,
-      "stress_on_miss": 7,
+      "kpi_reward": 5,
+      "stress_on_miss": 12,
       "spawn_weight": 10
     },
     {
@@ -155,8 +155,8 @@
       ],
       "difficulty": 1,
       "deadline": 2,
-      "kpi_reward": 7,
-      "stress_on_miss": 5,
+      "kpi_reward": 5,
+      "stress_on_miss": 15,
       "spawn_weight": 10
     },
     {
@@ -167,8 +167,8 @@
       ],
       "difficulty": 3,
       "deadline": 4,
-      "kpi_reward": 14,
-      "stress_on_miss": 6,
+      "kpi_reward": 4,
+      "stress_on_miss": 16,
       "spawn_weight": 7
     },
     {
@@ -179,8 +179,8 @@
       ],
       "difficulty": 2,
       "deadline": 3,
-      "kpi_reward": 10,
-      "stress_on_miss": 6,
+      "kpi_reward": 4,
+      "stress_on_miss": 16,
       "spawn_weight": 6
     },
     {
@@ -192,8 +192,8 @@
       ],
       "difficulty": 4,
       "deadline": 1,
-      "kpi_reward": 17,
-      "stress_on_miss": 12,
+      "kpi_reward": 5,
+      "stress_on_miss": 17,
       "spawn_weight": 8
     },
     {
@@ -204,8 +204,8 @@
       ],
       "difficulty": 2,
       "deadline": 4,
-      "kpi_reward": 12,
-      "stress_on_miss": 5,
+      "kpi_reward": 4,
+      "stress_on_miss": 15,
       "spawn_weight": 7
     },
     {
@@ -216,8 +216,8 @@
       ],
       "difficulty": 2,
       "deadline": 3,
-      "kpi_reward": 11,
-      "stress_on_miss": 6,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 8
     },
     {
@@ -228,8 +228,8 @@
       ],
       "difficulty": 3,
       "deadline": 5,
-      "kpi_reward": 15,
-      "stress_on_miss": 6,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 5
     },
     {
@@ -240,8 +240,8 @@
       ],
       "difficulty": 2,
       "deadline": 4,
-      "kpi_reward": 12,
-      "stress_on_miss": 5,
+      "kpi_reward": 4,
+      "stress_on_miss": 15,
       "spawn_weight": 5
     },
     {
@@ -252,8 +252,8 @@
       ],
       "difficulty": 1,
       "deadline": 2,
-      "kpi_reward": 8,
-      "stress_on_miss": 5,
+      "kpi_reward": 4,
+      "stress_on_miss": 15,
       "spawn_weight": 9
     },
     {
@@ -265,8 +265,8 @@
       ],
       "difficulty": 4,
       "deadline": 2,
-      "kpi_reward": 16,
-      "stress_on_miss": 10,
+      "kpi_reward": 4,
+      "stress_on_miss": 15,
       "spawn_weight": 6
     },
     {
@@ -277,8 +277,8 @@
       ],
       "difficulty": 1,
       "deadline": 1,
-      "kpi_reward": 7,
-      "stress_on_miss": 6,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 8
     },
     {
@@ -289,8 +289,8 @@
       ],
       "difficulty": 2,
       "deadline": 3,
-      "kpi_reward": 11,
-      "stress_on_miss": 6,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 10
     },
     {
@@ -301,8 +301,8 @@
       ],
       "difficulty": 2,
       "deadline": 5,
-      "kpi_reward": 12,
-      "stress_on_miss": 4,
+      "kpi_reward": 4,
+      "stress_on_miss": 14,
       "spawn_weight": 6
     },
     {
@@ -314,8 +314,8 @@
       ],
       "difficulty": 3,
       "deadline": 1,
-      "kpi_reward": 15,
-      "stress_on_miss": 12,
+      "kpi_reward": 5,
+      "stress_on_miss": 17,
       "spawn_weight": 4
     },
     {
@@ -326,8 +326,8 @@
       ],
       "difficulty": 3,
       "deadline": 1,
-      "kpi_reward": 13,
-      "stress_on_miss": 11,
+      "kpi_reward": 5,
+      "stress_on_miss": 16,
       "spawn_weight": 6
     },
     {
@@ -338,8 +338,8 @@
       ],
       "difficulty": 2,
       "deadline": 1,
-      "kpi_reward": 9,
-      "stress_on_miss": 8,
+      "kpi_reward": 5,
+      "stress_on_miss": 13,
       "spawn_weight": 7
     },
     {
@@ -350,8 +350,8 @@
       ],
       "difficulty": 3,
       "deadline": 2,
-      "kpi_reward": 12,
-      "stress_on_miss": 9,
+      "kpi_reward": 4,
+      "stress_on_miss": 14,
       "spawn_weight": 7
     },
     {
@@ -362,8 +362,8 @@
       ],
       "difficulty": 1,
       "deadline": 3,
-      "kpi_reward": 14,
-      "stress_on_miss": 2,
+      "kpi_reward": 4,
+      "stress_on_miss": 7,
       "spawn_weight": 2
     }
   ]

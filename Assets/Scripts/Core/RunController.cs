@@ -53,7 +53,7 @@ namespace InboxHero.Core
             State.turn = 1;
             State.stress = 0;
             State.kpi = 0;
-            State.kpiRequirement = 100;
+            State.kpiRequirement = _runConfig?.kpi_requirement ?? 100;
             State.maxTurns = _runConfig?.max_turns ?? 10;
             State.handSize = _runConfig?.hand_size ?? 5;
             State.inboxSlots = _runConfig?.inbox_slots ?? 5;

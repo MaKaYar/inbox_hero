@@ -11,5 +11,6 @@
   ],
   "max_turns": 10,
   "hand_size": 5,
-  "inbox_slots": 5
+  "inbox_slots": 5,
+  "kpi_requirement": 260
 }

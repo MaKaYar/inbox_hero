@@ -29,7 +29,7 @@ namespace InboxHero.Core
             state.turn = 1;
             state.stress = 0;
             state.kpi = 0;
-            state.kpiRequirement = 100;
+            state.kpiRequirement = config.kpi_requirement;
             state.maxTurns = config.max_turns;
             state.handSize = config.hand_size;
             state.inboxSlots = config.inbox_slots;
