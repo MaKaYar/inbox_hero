@@ -18,6 +18,9 @@ namespace InboxHero.Core
 
         public RunState State { get; private set; } = new RunState();
 
+        /// <summary>Content database (null until loaded). Used by UI for names/rarity.</summary>
+        public ContentDatabase? DB => _db;
+
         public async void Start()
         {
             _db = await ContentLoader.LoadAllFromStreamingAssetsAsync();
@@ -291,6 +294,12 @@ namespace InboxHero.Core
             }
 
             State.inbox.Add(inst);
+        }
+
+        /// <summary>Restart the run with the same seed. No-op if content not loaded.</summary>
+        public void RestartRun()
+        {
+            if (_db != null) StartRun(seed);
         }
 
         public static void ForceSpawnTask(RunState state, ContentDatabase db, string taskId, int count)

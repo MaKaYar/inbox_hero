@@ -1,7 +1,7 @@
 # Inbox Hero — Project Status
 
 **Orchestrator:** MEGAPROMPT_ORCHESTRATOR.md  
-**Current milestone:** S2 — UI playable run screen (subagent invoked)  
+**Current milestone:** S2 — UI playable run screen ✅ done  
 **Last updated:** 2025-01-31
 
 ---
@@ -58,16 +58,24 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 **Next:** S2 — UI playable run screen.
 
-### S2 — UI playable run screen (in progress)
+### S2 — UI playable run screen ✅ done
 
 **Goal:** A user can play the game using UI (no console-only gameplay).
 
-**Plan:**
-1. Orchestrator updated PROJECT_STATUS and created subagent brief.
-2. **Subagent: Unity UI Engineer** — see `docs/S2_UI_Engineer_BRIEF.md`. Run that brief in a **new Agent/Composer chat** (subagent). Do not commit or edit PROJECT_STATUS; the Orchestrator will integrate and commit.
-3. After subagent delivers: Orchestrator will review, integrate, validate (playable loop, Win/Lose shown), commit `ui: add playable run screen`, update PROJECT_STATUS.
+**Done:**
+- **RunController:** Exposed `DB` (ContentDatabase) for UI; added `RestartRun()`.
+- **RunView:** Full playable UI built at runtime (UGUI):
+  - Top bar: Focus, Stress, KPI, Turn.
+  - Inbox panel: 5 slots with task name, difficulty, deadline.
+  - Hand: 5 card buttons (name + cost); click to play; invalid play = red flash.
+  - End Turn and Restart Run buttons.
+  - Game-over overlay: "You Win!" or "Game Over" when stress ≥ 100 or turn ≥ maxTurns.
+- **Run.unity:** RunView component added to Bootstrap (same GameObject as RunController).
+- CanvasScaler 1920×1080, scale with screen size.
 
-**Validation (S2):** Playable loop without console; Win/Lose state displayed (simple panel ok).
+**Validation (S2):** Playable loop without console; Win/Lose state displayed (simple panel). Run in Unity Editor: open Run.unity, Play; use cards and End Turn; confirm game-over panel appears.
+
+**Next:** S3 — Simulation + QA guardrails.
 
 ---
 ## Editor / troubleshooting
@@ -92,4 +100,4 @@ Source: `/docs/GDD.md` + orchestrator checklist.
 
 ## Next milestone
 
-After S1: **S2 — UI playable run screen** (Unity UI Engineer: playable run screen, cards clickable, End Turn, Win/Lose panel).
+After S2: **S3 — Simulation + QA guardrails** (QA/Simulation Agent: 1000 sims, softlock detection, metrics).
