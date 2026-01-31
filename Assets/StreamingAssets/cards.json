@@ -1,0 +1,361 @@
+{
+  "cards": [
+    {
+      "id": "card_template_reply",
+      "name": "Template Reply",
+      "rarity": "common",
+      "cost": 1,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "lowest_deadline",
+          "power": 2
+        },
+        {
+          "op": "gain_kpi",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "card_forward_to_owner",
+      "name": "Forward to Owner",
+      "rarity": "common",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "discard_task",
+          "target": "highest_difficulty"
+        },
+        {
+          "op": "gain_stress",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "card_deep_work",
+      "name": "Deep Work Block",
+      "rarity": "common",
+      "cost": 2,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "highest_difficulty",
+          "power": 3
+        },
+        {
+          "op": "gain_kpi",
+          "value": 0
+        },
+        {
+          "op": "add_status",
+          "status": "context_switch",
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "card_coffee",
+      "name": "Coffee",
+      "rarity": "common",
+      "cost": 0,
+      "type": "control",
+      "effects": [
+        {
+          "op": "gain_focus",
+          "value": 2
+        },
+        {
+          "op": "gain_stress",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "card_breathing",
+      "name": "Breathing Exercise",
+      "rarity": "common",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "card_pair_programming",
+      "name": "Pair Programming",
+      "rarity": "uncommon",
+      "cost": 2,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "random",
+          "power": 4
+        },
+        {
+          "op": "gain_kpi",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "card_autoreply",
+      "name": "Auto-Reply (Polite)",
+      "rarity": "common",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 3
+        },
+        {
+          "op": "gain_kpi",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "card_meeting_cancel",
+      "name": "Cancel Meeting",
+      "rarity": "uncommon",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "reduce_stress",
+          "value": 5
+        },
+        {
+          "op": "add_status",
+          "status": "burnout",
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "card_escalate",
+      "name": "Escalate to Manager",
+      "rarity": "uncommon",
+      "cost": 2,
+      "type": "control",
+      "effects": [
+        {
+          "op": "discard_task",
+          "target": "lowest_deadline"
+        },
+        {
+          "op": "reduce_stress",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "card_focus_mode",
+      "name": "Focus Mode",
+      "rarity": "common",
+      "cost": 1,
+      "type": "meta",
+      "effects": [
+        {
+          "op": "add_status",
+          "status": "automation",
+          "duration": 2,
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "id": "card_automation_script",
+      "name": "Automation Script",
+      "rarity": "rare",
+      "cost": 3,
+      "type": "meta",
+      "effects": [
+        {
+          "op": "add_status",
+          "status": "automation",
+          "duration": 4,
+          "value": 0.25
+        },
+        {
+          "op": "gain_kpi",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "card_hotfix",
+      "name": "Hotfix Now",
+      "rarity": "uncommon",
+      "cost": 2,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "lowest_deadline",
+          "power": 5
+        },
+        {
+          "op": "gain_stress",
+          "value": 3
+        },
+        {
+          "op": "gain_kpi",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "card_priotize",
+      "name": "Prioritize Ruthlessly",
+      "rarity": "common",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "discard_task",
+          "target": "random"
+        },
+        {
+          "op": "gain_kpi",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "card_clean_inbox",
+      "name": "Clean Inbox",
+      "rarity": "rare",
+      "cost": 2,
+      "type": "control",
+      "effects": [
+        {
+          "op": "discard_all_tasks",
+          "target": "all"
+        },
+        {
+          "op": "gain_stress",
+          "value": 6
+        },
+        {
+          "op": "gain_kpi",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "card_quick_fix",
+      "name": "Quick Fix",
+      "rarity": "common",
+      "cost": 1,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "random",
+          "power": 2
+        },
+        {
+          "op": "gain_kpi",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "card_documentation",
+      "name": "Documentation Sprint",
+      "rarity": "uncommon",
+      "cost": 2,
+      "type": "resolve",
+      "effects": [
+        {
+          "op": "resolve_task",
+          "target": "highest_deadline",
+          "power": 3
+        },
+        {
+          "op": "reduce_stress",
+          "value": 2
+        },
+        {
+          "op": "gain_kpi",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "card_overtime",
+      "name": "Overtime",
+      "rarity": "uncommon",
+      "cost": 0,
+      "type": "meta",
+      "effects": [
+        {
+          "op": "add_status",
+          "status": "overtime",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "id": "card_say_no",
+      "name": "Say No",
+      "rarity": "uncommon",
+      "cost": 1,
+      "type": "control",
+      "effects": [
+        {
+          "op": "discard_task",
+          "target": "highest_difficulty"
+        },
+        {
+          "op": "reduce_stress",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "card_context_reset",
+      "name": "Context Reset",
+      "rarity": "rare",
+      "cost": 2,
+      "type": "control",
+      "effects": [
+        {
+          "op": "remove_status",
+          "status": "context_switch"
+        },
+        {
+          "op": "reduce_stress",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "card_small_win",
+      "name": "Small Win",
+      "rarity": "common",
+      "cost": 0,
+      "type": "control",
+      "effects": [
+        {
+          "op": "gain_kpi",
+          "value": 5
+        },
+        {
+          "op": "reduce_stress",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}
